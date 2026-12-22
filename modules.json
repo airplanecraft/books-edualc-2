@@ -106,5 +106,19 @@
       "ch05/start/skills.py",
       "ch05/start/workshop.py"
     ]
+  },
+  "ch06": {
+    "modules": [
+      "hooks.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch06/README.md",
+      "ch06/end/hooks.py",
+      "ch06/end/lab.py",
+      "ch06/start/hooks.py",
+      "ch06/start/lab.py"
+    ]
   }
 }
