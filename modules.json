@@ -88,5 +88,23 @@
       "ch04/start/memory.py",
       "ch04/start/session.py"
     ]
+  },
+  "ch05": {
+    "modules": [
+      "skills.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch05/README.md",
+      "ch05/end/lab.py",
+      "ch05/end/skills/isolation/SKILL.md",
+      "ch05/end/skills.py",
+      "ch05/end/workshop.py",
+      "ch05/start/lab.py",
+      "ch05/start/skills/isolation/SKILL.md",
+      "ch05/start/skills.py",
+      "ch05/start/workshop.py"
+    ]
   }
 }
