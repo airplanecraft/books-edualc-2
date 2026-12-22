@@ -56,5 +56,21 @@
       "ch02/start/user/README.md",
       "ch02/start/views.py"
     ]
+  },
+  "ch03": {
+    "modules": [
+      "session.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch03/README.md",
+      "ch03/end/lab.py",
+      "ch03/end/session.py",
+      "ch03/end/workshop.py",
+      "ch03/start/lab.py",
+      "ch03/start/session.py",
+      "ch03/start/workshop.py"
+    ]
   }
 }
