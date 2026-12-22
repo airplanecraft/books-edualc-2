@@ -120,5 +120,27 @@
       "ch06/start/hooks.py",
       "ch06/start/lab.py"
     ]
+  },
+  "ch07": {
+    "modules": [
+      "client.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch07/README.md",
+      "ch07/end/bridge.py",
+      "ch07/end/client.py",
+      "ch07/end/lab.py",
+      "ch07/end/requirements.txt",
+      "ch07/end/server.py",
+      "ch07/end/test_client.py",
+      "ch07/start/bridge.py",
+      "ch07/start/client.py",
+      "ch07/start/lab.py",
+      "ch07/start/requirements.txt",
+      "ch07/start/server.py",
+      "ch07/start/test_client.py"
+    ]
   }
 }
