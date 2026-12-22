@@ -72,5 +72,21 @@
       "ch03/start/session.py",
       "ch03/start/workshop.py"
     ]
+  },
+  "ch04": {
+    "modules": [
+      "memory.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch04/README.md",
+      "ch04/end/lab.py",
+      "ch04/end/memory.py",
+      "ch04/end/session.py",
+      "ch04/start/lab.py",
+      "ch04/start/memory.py",
+      "ch04/start/session.py"
+    ]
   }
 }
