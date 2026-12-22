@@ -190,5 +190,25 @@
       "fixture/core.py",
       "fixture/main.py"
     ]
+  },
+  "ch10": {
+    "modules": [
+      "sidebar.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch10/README.md",
+      "ch10/end/lab.py",
+      "ch10/end/screen.py",
+      "ch10/end/sidebar.py",
+      "ch10/start/lab.py",
+      "ch10/start/screen.py",
+      "ch10/start/sidebar.py",
+      "factory.py",
+      "fixture/check.py",
+      "fixture/core.py",
+      "fixture/main.py"
+    ]
   }
 }
