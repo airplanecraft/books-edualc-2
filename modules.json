@@ -172,5 +172,23 @@
       "ch08/start/team-kit/review.md",
       "ch08/start/team-kit/server.py"
     ]
+  },
+  "ch09": {
+    "modules": [
+      "trees.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch09/README.md",
+      "ch09/end/lab.py",
+      "ch09/end/trees.py",
+      "ch09/start/lab.py",
+      "ch09/start/trees.py",
+      "factory.py",
+      "fixture/check.py",
+      "fixture/core.py",
+      "fixture/main.py"
+    ]
   }
 }
