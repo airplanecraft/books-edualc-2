@@ -142,5 +142,35 @@
       "ch07/start/server.py",
       "ch07/start/test_client.py"
     ]
+  },
+  "ch08": {
+    "modules": [
+      "edualc/plugin.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch08/README.md",
+      "ch08/end/broken_service.py",
+      "ch08/end/edualc/__init__.py",
+      "ch08/end/edualc/client.py",
+      "ch08/end/edualc/plugin.py",
+      "ch08/end/lab.py",
+      "ch08/end/pyproject.toml",
+      "ch08/end/requirements.txt",
+      "ch08/end/team-kit/plugin.toml",
+      "ch08/end/team-kit/review.md",
+      "ch08/end/team-kit/server.py",
+      "ch08/start/broken_service.py",
+      "ch08/start/edualc/__init__.py",
+      "ch08/start/edualc/client.py",
+      "ch08/start/edualc/plugin.py",
+      "ch08/start/lab.py",
+      "ch08/start/pyproject.toml",
+      "ch08/start/requirements.txt",
+      "ch08/start/team-kit/plugin.toml",
+      "ch08/start/team-kit/review.md",
+      "ch08/start/team-kit/server.py"
+    ]
   }
 }

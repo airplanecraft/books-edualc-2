@@ -1,0 +1,5 @@
+name = "team-kit"
+version = "1.0"
+skill = "review.md"
+hook = "require-title"
+service = "server.py"
