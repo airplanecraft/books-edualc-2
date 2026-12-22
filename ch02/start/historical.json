@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "lesson": "02-chat",
+  "recordedAt": "2026-12-22T11:12:02+00:00",
+  "framework": "Python",
+  "frameworkVersion": "3.12.12",
+  "model": "deepseek-flash",
+  "command": [
+    "python -m edualc.chat --replay"
+  ],
+  "entry": "ch02/end/edualc/chat.py",
+  "steps": [
+    {
+      "kind": "stdout",
+      "text": "Model: deepseek-flash\nInput: 34  Output: 42  Total: 76\nBoth tasks match \"login\" because the search matches on shared keywords/tags, not on task status — so T1 (timeout) and T2 (button) both surface despite being different work items."
+    }
+  ]
+}

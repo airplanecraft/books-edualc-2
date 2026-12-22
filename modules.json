@@ -1,0 +1,60 @@
+{
+  "ch01": {
+    "modules": [
+      "entry.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch01/README.md",
+      "ch01/end/edualc/__init__.py",
+      "ch01/end/edualc/__main__.py",
+      "ch01/end/entry.py",
+      "ch01/end/lab.py",
+      "ch01/end/messages.py",
+      "ch01/end/test_lab.py",
+      "ch01/end/training.py",
+      "ch01/end/views.py",
+      "ch01/end/workshop.py",
+      "ch01/start/edualc/__init__.py",
+      "ch01/start/edualc/__main__.py",
+      "ch01/start/entry.py",
+      "ch01/start/lab.py",
+      "ch01/start/messages.py",
+      "ch01/start/test_lab.py",
+      "ch01/start/training.py",
+      "ch01/start/views.py",
+      "ch01/start/workshop.py"
+    ]
+  },
+  "ch02": {
+    "modules": [
+      "project.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch02/README.md",
+      "ch02/end/console.py",
+      "ch02/end/edualc/__init__.py",
+      "ch02/end/edualc/__main__.py",
+      "ch02/end/historical.json",
+      "ch02/end/lab.py",
+      "ch02/end/project.py",
+      "ch02/end/sample.json",
+      "ch02/end/test_project.py",
+      "ch02/end/user/README.md",
+      "ch02/end/views.py",
+      "ch02/start/console.py",
+      "ch02/start/edualc/__init__.py",
+      "ch02/start/edualc/__main__.py",
+      "ch02/start/historical.json",
+      "ch02/start/lab.py",
+      "ch02/start/project.py",
+      "ch02/start/sample.json",
+      "ch02/start/test_project.py",
+      "ch02/start/user/README.md",
+      "ch02/start/views.py"
+    ]
+  }
+}
