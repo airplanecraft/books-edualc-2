@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env*
+workspace/
+my-build/
+.DS_Store

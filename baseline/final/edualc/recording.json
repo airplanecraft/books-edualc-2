@@ -1,0 +1,102 @@
+{
+  "turns": [
+    {
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Explain TaskFlow search in one short sentence."
+          },
+          {
+            "role": "user",
+            "content": "T1 Login timeout is done. T2 Login button is open. Both match login. Why?"
+          }
+        ],
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "response": {
+        "object": "chat.completion",
+        "created": 1797937922,
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Both tasks match \"login\" because the search matches on shared keywords/tags, not on task status — so T1 (timeout) and T2 (button) both surface despite being different work items."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 42,
+          "total_tokens": 76,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 34
+        }
+      }
+    },
+    {
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Explain TaskFlow search in one short sentence."
+          },
+          {
+            "role": "user",
+            "content": "T1 Login timeout is done. T2 Login button is open. Both match login. Why?"
+          },
+          {
+            "role": "assistant",
+            "content": "Both tasks match \"login\" because the search matches on shared keywords/tags, not on task status — so T1 (timeout) and T2 (button) both surface despite being different work items."
+          },
+          {
+            "role": "user",
+            "content": "Which of those belongs in my open list?"
+          }
+        ],
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "response": {
+        "object": "chat.completion",
+        "created": 1797937925,
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "T2 (Login button) — it's open. T1 is done, so it belongs in your completed list, not your open list."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 89,
+          "completion_tokens": 29,
+          "total_tokens": 118,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 89
+        }
+      }
+    }
+  ]
+}
