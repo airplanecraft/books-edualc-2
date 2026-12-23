@@ -22,7 +22,7 @@ are independent implementations. This teaching workspace is not a sandbox.
 
 ## One repository, fourteen labs
 
-For the English edition, use tag `book-v2-ch14.3`. Tags `book-v2-ch01` through
+For the English edition, use tag `book-v2-ch14.4`. Tags `book-v2-ch01` through
 `book-v2-ch14` mark the original chapter checkpoints. Use the latest complete
 checkout for the exercises so you have all fixes and the final recordings.
 
