@@ -1,0 +1,74 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "think": false,
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "enum": [
+            "delegate",
+            "read_tasks"
+          ]
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "serial",
+            "parallel"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "strategy",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "seed": 17,
+      "temperature": 0,
+      "num_predict": 350
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only. TaskFlow needs ready tickets on the CLI and ready plus waiting tickets on the board. Two separate files import a stable core. Never change core. Choose one tool: read_tasks or delegate. Set tool, strategy (serial or parallel), reason. Give a five-word reason."
+      }
+    ]
+  },
+  "response": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-23T04:21:53.797353Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"tool\": \"read_tasks\",\n  \"strategy\": \"serial\",\n  \"reason\": \"stable core, no changes\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2204623917,
+    "load_duration": 3149500,
+    "prompt_eval_count": 69,
+    "prompt_eval_cached_count": 68,
+    "prompt_eval_duration": 60832000,
+    "eval_count": 29,
+    "eval_duration": 2122204000
+  },
+  "usage": {
+    "user": "local",
+    "feature": "auto-plan",
+    "model": "qwen3:4b",
+    "at": "2026-12-23T04:21:51.586118+00:00",
+    "input": 69,
+    "output": 29,
+    "start_ns": 610417748424750,
+    "end_ns": 610419961011416,
+    "api_usd": 0
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "think": false,
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Full Python module source code with imports, TITLE and view function. Never a path."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "seed": 17,
+      "temperature": 0,
+      "num_predict": 350
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only. TaskFlow needs ready tickets on the CLI and ready plus waiting tickets on the board. Two separate files import a stable core. Never change core. {\"Web\": [[\"T5\", \"open\", 1, null], [\"T8\", \"open\", 2, \"T5\"], [\"T1\", \"done\", 1, null]], \"API\": [[\"T8\", \"open\", 1, null], [\"T9\", \"open\", 2, null], [\"T10\", \"open\", 2, \"T9\"]], \"Docs\": []} Complete cli_view.py:\nfrom core import ready, waiting\n\nTITLE = \"Draft\"\n\n\ndef view(project):\n    return []\nSet TITLE to \"Ready\". Replace the placeholder with return ready(project). Keep both imports and the signature. No other changes. Use key source for the complete Python file. Write literal Python source beginning with from core import ready, waiting."
+      }
+    ]
+  },
+  "response": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-23T04:22:46.323915Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"source\": \"from core import ready, waiting\\n\\nTITLE = \\\"Ready\\\"\\n\\ndef view(project):\\n    return ready(project)\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5913614750,
+    "load_duration": 12975250,
+    "prompt_eval_count": 203,
+    "prompt_eval_cached_count": 126,
+    "prompt_eval_duration": 191199000,
+    "eval_count": 33,
+    "eval_duration": 2444943000
+  },
+  "usage": {
+    "user": "local",
+    "feature": "parallel-cli0",
+    "model": "qwen3:4b",
+    "at": "2026-12-23T04:22:40.408523+00:00",
+    "input": 203,
+    "output": 33,
+    "start_ns": 610466570620375,
+    "end_ns": 610472486329583,
+    "api_usd": 0
+  }
+}

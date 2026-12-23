@@ -1,0 +1,80 @@
+{
+  "mode": "parallel",
+  "policy": "parallel",
+  "base": "994058609e0c2ccae391bee7f749b34aa396c845",
+  "decisions": [
+    {
+      "source": "live",
+      "request_id": "parallel-board-test-ee32d8365d99",
+      "approved": true,
+      "sha256": "ee32d8365d99d19b1720facdfffa53e761728dd56b2727c02d58d1ec4dbc0457"
+    },
+    {
+      "source": "live",
+      "request_id": "parallel-board0-ee32d8365d99",
+      "approved": false,
+      "sha256": "ee32d8365d99d19b1720facdfffa53e761728dd56b2727c02d58d1ec4dbc0457"
+    },
+    {
+      "source": "live",
+      "request_id": "parallel-board1-ee32d8365d99",
+      "approved": true,
+      "sha256": "ee32d8365d99d19b1720facdfffa53e761728dd56b2727c02d58d1ec4dbc0457"
+    },
+    {
+      "source": "live",
+      "request_id": "parallel-cli-test-0094bdd9fd92",
+      "approved": true,
+      "sha256": "0094bdd9fd92d234e55250a0ed1cdc78a63757f300a8032d449c2247b704ab92"
+    },
+    {
+      "source": "live",
+      "request_id": "parallel-cli0-0094bdd9fd92",
+      "approved": true,
+      "sha256": "0094bdd9fd92d234e55250a0ed1cdc78a63757f300a8032d449c2247b704ab92"
+    },
+    {
+      "source": "live",
+      "request_id": "parallel-route-4a39761a410d",
+      "approved": false,
+      "sha256": "4a39761a410d5fb7c864d03308dd3dd5925da337b9ff5e701f75cee3c37d7f85"
+    },
+    {
+      "source": "live",
+      "request_id": "parallel-route-test-1c0f748eadba",
+      "approved": true,
+      "sha256": "1c0f748eadbab414bc62e093c0e1e245cd0908ecc0d67ed24649ac19265c53fc"
+    },
+    {
+      "source": "live",
+      "request_id": "parallel-route-write-81ba422370a1",
+      "approved": true,
+      "sha256": "81ba422370a141996573caa5fe9d90d1fb980d33584f4715bb10f56a661dc959"
+    }
+  ],
+  "before": "API ['board-ready', 'board-waiting']\nWeb PASS\nDocs ['board-ready', 'board-waiting']\n",
+  "after": "API PASS\nWeb PASS\nDocs PASS\n",
+  "tree": "363f3070b65f8d744b428086e7ca3121ae3a383a",
+  "tokens": [
+    1157,
+    189
+  ],
+  "ids": [
+    "parallel-board0",
+    "parallel-board1",
+    "parallel-cli0",
+    "parallel-delegate",
+    "parallel-plan",
+    "parallel-retry",
+    "parallel-route"
+  ],
+  "api_usd": 0,
+  "elapsed_ns": 21341589708,
+  "commits": {
+    "cli": "decc8dc3d1b6143771b2cd3d7943cb4d1d2d3c63",
+    "board": "b28210f0c613182bf624bf00e7fa7da8d0ac8eef"
+  },
+  "final": "84d09789220c58b9667f7d41b4b87742f831dab2",
+  "start_ns": 610459121633208,
+  "end_ns": 610480463222916
+}

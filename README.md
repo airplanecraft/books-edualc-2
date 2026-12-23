@@ -1,5 +1,10 @@
 # Edualc — Memory, Tools, and Parallel Agents
 
+**Chapter 12.6 field experiment.** [From delegation to a working board](DISPATCH.md)
+includes the failed routing proposal, the review decisions and three measured runs.
+Use the reader ZIP, main or tag `book-v2-ch14.5` for this addition.
+The original `book-v2-ch14.4` exercises are unchanged.
+
 Companion repository: https://github.com/airplanecraft/books-edualc-2
 Code license: MIT. Python 3.12. Chapters 1–14.
 
@@ -22,7 +27,7 @@ are independent implementations. This teaching workspace is not a sandbox.
 
 ## One repository, fourteen labs
 
-For the English edition, use tag `book-v2-ch14.4`. Tags `book-v2-ch01` through
+For the expanded English companion, use tag `book-v2-ch14.5`. Tags `book-v2-ch01` through
 `book-v2-ch14` mark the original chapter checkpoints. Use the latest complete
 checkout for the exercises so you have all fixes and the final recordings.
 

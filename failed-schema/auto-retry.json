@@ -1,0 +1,59 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "think": false,
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Full Python module source code with imports, TITLE and view function. Never a path."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "seed": 17,
+      "temperature": 0,
+      "num_predict": 350
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only. Rejected: board_view.view('Web'). API shows Web rows. Use the local variable project, never a literal. In field call return the expression board_view.view(project) with no quotes around project."
+      }
+    ]
+  },
+  "response": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-23T04:21:45.80612Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"source\": \"board_view.view('Web') is rejected because it uses a literal string 'Web' instead of the local variable project. The correct approach is to use the local variable project in the field call. The API shows Web rows, so the field call should be board_view.view(project) without quotes around project. The JSON response should be a string that represents the corrected field call expression without any additional text or explanations, just the JSON string as specified in the problem statement.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 11812076000,
+    "load_duration": 1254084,
+    "prompt_eval_count": 55,
+    "prompt_eval_cached_count": 7,
+    "prompt_eval_duration": 547502000,
+    "eval_count": 101,
+    "eval_duration": 11221990000
+  },
+  "usage": {
+    "user": "local",
+    "feature": "auto-retry",
+    "model": "qwen3:4b",
+    "at": "2026-12-23T04:21:33.992983+00:00",
+    "input": 55,
+    "output": 101,
+    "start_ns": 610400155373125,
+    "end_ns": 610411972885625,
+    "api_usd": 0
+  }
+}

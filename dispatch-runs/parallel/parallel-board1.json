@@ -1,0 +1,59 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "think": false,
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Full Python module source code with imports, TITLE and view function. Never a path."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "seed": 17,
+      "temperature": 0,
+      "num_predict": 350
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only. TaskFlow needs ready tickets on the CLI and ready plus waiting tickets on the board. Two separate files import a stable core. Never change core. {\"Web\": [[\"T5\", \"open\", 1, null], [\"T8\", \"open\", 2, \"T5\"], [\"T1\", \"done\", 1, null]], \"API\": [[\"T8\", \"open\", 1, null], [\"T9\", \"open\", 2, null], [\"T10\", \"open\", 2, \"T9\"]], \"Docs\": []} Complete board_view.py:\nfrom core import ready, waiting\n\nTITLE = \"Draft\"\n\n\ndef view(project):\n    return [], []\nSet TITLE to \"Board\". Replace the placeholder with return ready(project), waiting(project). Keep both imports and the signature. No other changes. Use key source for the complete Python file. Write literal Python source beginning with from core import ready, waiting. Previous proposal declined: {\"source\": \"from core import ready, waiting\\n\\nTITLE = \\\"Board\\\"\\n\\ndef view(project):\\n    return ready(project), waiting(project)\"} Recheck the exact contract. Submit again for the waiting ticket T10. The value must contain Python code beginning with from core import ready, waiting."
+      }
+    ]
+  },
+  "response": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-23T04:22:49.399339Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"source\": \"from core import ready, waiting\\n\\nTITLE = \\\"Board\\\"\\n\\ndef view(project):\\n    return ready(project), waiting(project)\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5711731208,
+    "load_duration": 957000,
+    "prompt_eval_count": 275,
+    "prompt_eval_cached_count": 126,
+    "prompt_eval_duration": 354318000,
+    "eval_count": 36,
+    "eval_duration": 2718508000
+  },
+  "usage": {
+    "user": "local",
+    "feature": "parallel-board1",
+    "model": "qwen3:4b",
+    "at": "2026-12-23T04:22:43.687127+00:00",
+    "input": 275,
+    "output": 36,
+    "start_ns": 610469849210708,
+    "end_ns": 610475561935916,
+    "api_usd": 0
+  }
+}

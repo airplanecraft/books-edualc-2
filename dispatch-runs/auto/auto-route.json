@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "think": false,
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "call": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "call"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "seed": 17,
+      "temperature": 0,
+      "num_predict": 350
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only. TaskFlow needs ready tickets on the CLI and ready plus waiting tickets on the board. Two separate files import a stable core. Never change core. {\"Web\": [[\"T5\", \"open\", 1, null], [\"T8\", \"open\", 2, \"T5\"], [\"T1\", \"done\", 1, null]], \"API\": [[\"T8\", \"open\", 1, null], [\"T9\", \"open\", 2, null], [\"T10\", \"open\", 2, \"T9\"]], \"Docs\": []} Both views pass separately. Integrated tests report API ['board-ready', 'board-waiting']\nWeb PASS\nDocs ['board-ready', 'board-waiting']\n Inside show(command, project) the current call is board_view.view(\"Web\"). Return only the corrected Python call expression in JSON field call. Pass the requested project."
+      }
+    ]
+  },
+  "response": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-23T04:22:09.680307Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"call\": \"board_view.view('Web')\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1772913125,
+    "load_duration": 7250167,
+    "prompt_eval_count": 198,
+    "prompt_eval_cached_count": 197,
+    "prompt_eval_duration": 292489000,
+    "eval_count": 14,
+    "eval_duration": 1393922000
+  },
+  "usage": {
+    "user": "local",
+    "feature": "auto-route",
+    "model": "qwen3:4b",
+    "at": "2026-12-23T04:22:07.845161+00:00",
+    "input": 198,
+    "output": 14,
+    "start_ns": 610434007400875,
+    "end_ns": 610435842913041,
+    "api_usd": 0
+  }
+}

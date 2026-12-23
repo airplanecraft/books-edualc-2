@@ -1,0 +1,73 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "think": false,
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "enum": [
+            "delegate"
+          ]
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "serial",
+            "parallel"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "strategy",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "seed": 17,
+      "temperature": 0,
+      "num_predict": 350
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only. TaskFlow needs ready tickets on the CLI and ready plus waiting tickets on the board. Two separate files import a stable core. Never change core. {\"Web\": [[\"T5\", \"open\", 1, null], [\"T8\", \"open\", 2, \"T5\"], [\"T1\", \"done\", 1, null]], \"API\": [[\"T8\", \"open\", 1, null], [\"T9\", \"open\", 2, null], [\"T10\", \"open\", 2, \"T9\"]], \"Docs\": []} Choose strategy (serial or parallel) and a five-word reason. Set tool to delegate."
+      }
+    ]
+  },
+  "response": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-23T04:21:56.466011Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"tool\": \"delegate\",\n  \"strategy\": \"serial\",\n  \"reason\": \"stable core, no changes\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2664603708,
+    "load_duration": 5777958,
+    "prompt_eval_count": 150,
+    "prompt_eval_cached_count": 125,
+    "prompt_eval_duration": 553597000,
+    "eval_count": 28,
+    "eval_duration": 1995837000
+  },
+  "usage": {
+    "user": "local",
+    "feature": "auto-delegate",
+    "model": "qwen3:4b",
+    "at": "2026-12-23T04:21:53.799769+00:00",
+    "input": 150,
+    "output": 28,
+    "start_ns": 610419962071250,
+    "end_ns": 610422628816666,
+    "api_usd": 0
+  }
+}

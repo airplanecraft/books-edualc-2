@@ -1,0 +1,47 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "think": false,
+    "stream": false,
+    "format": "json",
+    "options": {
+      "seed": 17,
+      "temperature": 0,
+      "num_predict": 350
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON only. TaskFlow needs ready tickets on the CLI and ready plus waiting tickets on the board. Two separate files import a stable core. Never change core. Choose one tool: read_tasks or delegate. Set tool, strategy (serial or parallel), reason. Explain why."
+      }
+    ]
+  },
+  "response": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-23T04:18:11.392518Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"task\": \"Return JSON only. TaskFlow needs ready tickets on the CLI and ready plus waiting tickets on the board. Two separate files import a stable core. Never change core. Choose one tool: read_tasks or delegate. Set tool, strategy (serial or parallel), reason. Explain why.\",\n  \"response\": {\n    \"tool\": \"read_tasks\",\n    \"strategy\": \"serial\",\n    \"reason\": \"TaskFlow requires stable core imports without modification. Using read_tasks ensures CLI-ready tickets are processed in a serial manner to maintain core stability. Delegation could introduce parallel processing risks that might alter the core state. Serial strategy guarantees consistent handling of ready tickets without interfering with the board's ready plus waiting tickets.\"\n  }\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 46312395417,
+    "load_duration": 30567694333,
+    "prompt_eval_count": 66,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 165318000,
+    "eval_count": 151,
+    "eval_duration": 15183656000
+  },
+  "usage": {
+    "user": "local",
+    "feature": "auto-plan",
+    "model": "qwen3:4b",
+    "at": "2026-12-23T04:17:24.973676+00:00",
+    "input": 66,
+    "output": 151,
+    "start_ns": 610151136319541,
+    "end_ns": 610198296981250,
+    "api_usd": 0
+  }
+}

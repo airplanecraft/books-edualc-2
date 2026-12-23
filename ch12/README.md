@@ -1,5 +1,10 @@
 # Evaluate the merged application
 
+**Chapter 12.6 field experiment.** [From delegation to a working board](../DISPATCH.md)
+includes the failed routing proposal, the review decisions and three measured runs.
+Use the reader ZIP, main or tag `book-v2-ch14.5` for this addition.
+The original `book-v2-ch14.4` exercises are unchanged.
+
 From start run `python lab.py check-start` and `python lab.py init-repo --completed`.
 Merge cli and board in the printed main directory. Implement evaluate.py and
 run `python lab.py assess` before and after fixing the board routing argument.
