@@ -4,3 +4,9 @@ __pycache__/
 workspace/
 my-build/
 .DS_Store
+.edualc/
+.binding
+env/
+.venv/
+.installed/
+.practice/

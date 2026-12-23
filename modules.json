@@ -230,5 +230,24 @@
       "fixture/core.py",
       "fixture/main.py"
     ]
+  },
+  "ch12": {
+    "modules": [
+      "evaluate.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch12/README.md",
+      "ch12/crosscheck.py",
+      "ch12/end/evaluate.py",
+      "ch12/end/lab.py",
+      "ch12/start/evaluate.py",
+      "ch12/start/lab.py",
+      "factory.py",
+      "fixture/check.py",
+      "fixture/core.py",
+      "fixture/main.py"
+    ]
   }
 }
