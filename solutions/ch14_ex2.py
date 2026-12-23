@@ -4,6 +4,7 @@ Run: python solutions/ch14_ex2.py HANDOFF
 """
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -23,4 +24,11 @@ if __name__ == "__main__":
             result = subprocess.check_output([sys.executable, "-B", "main.py", "ready", name],
                                              cwd=project, text=True).strip()
             assert result == expected, (name, expected, result)
-            print(name, result)
+            page = subprocess.check_output([sys.executable, "-B", "main.py", "board", name],
+                                           cwd=project, text=True).strip()
+            markup = Path(page).read_text(encoding="utf-8")
+            columns = re.findall(r"<ul>(.*?)</ul>", markup, re.S)
+            rows = [re.findall(r"<li>(.*?)</li>", column, re.S) for column in columns]
+            expected_rows = [["M3"], []] if name == "Mobile" else [[], []]
+            assert rows == expected_rows, (name, rows, expected_rows)
+            print(name, result, rows)
