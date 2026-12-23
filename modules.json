@@ -210,5 +210,25 @@
       "fixture/core.py",
       "fixture/main.py"
     ]
+  },
+  "ch11": {
+    "modules": [
+      "workers.py"
+    ],
+    "clone": [
+      "modules.json",
+      "parts.py",
+      "ch11/README.md",
+      "ch11/end/engine.py",
+      "ch11/end/lab.py",
+      "ch11/end/workers.py",
+      "ch11/start/engine.py",
+      "ch11/start/lab.py",
+      "ch11/start/workers.py",
+      "factory.py",
+      "fixture/check.py",
+      "fixture/core.py",
+      "fixture/main.py"
+    ]
   }
 }
