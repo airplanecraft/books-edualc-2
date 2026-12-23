@@ -7,3 +7,13 @@ Use /sidebar on, /sidebar off, /worktrees, /worktrees history, /propose cli,
 /diff, /approve NUMBER, /trace and /quit. Let the screen observe removal
 before recreating a worktree. Pause external edits while approving.
 Run `python lab.py test all` and `python lab.py save-part` from start.
+
+## Book listings
+
+Paths start at the repository root.
+
+| Source file | Listing | Region |
+|---|---|---|
+| `ch10/end/sidebar.py` | 10.1 | `sample` |
+| `ch10/end/sidebar.py` | 10.2 | `layout` |
+| `ch10/end/sidebar.py` | 10.3 | `reconcile` |

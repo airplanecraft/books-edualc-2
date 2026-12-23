@@ -22,6 +22,10 @@ are independent implementations. This teaching workspace is not a sandbox.
 
 ## One repository, fourteen labs
 
+For the English edition, use tag `book-v2-ch14.3`. Tags `book-v2-ch01` through
+`book-v2-ch14` mark the original chapter checkpoints. Use the latest complete
+checkout for the exercises so you have all fixes and the final recordings.
+
 Keep this entire directory together. Each chNN/README.md describes its lab.
 Use start for your edits and end for comparison. In chapters 1–12, after
 implementing the specified functions, run the following from that start:

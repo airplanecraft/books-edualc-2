@@ -23,3 +23,12 @@ python lab.py handoff-check --target delivered --profile alternate
 ```
 
 Give the recipient lab.py, release/, delivered/ and delivery.json. Repeat the last four commands in a fresh directory.
+
+## Book listings
+
+Paths start at the repository root.
+
+| Source file | Listing | Region |
+|---|---|---|
+| `kit/assembly.py` | 13.1 | `collect` |
+| `kit/install.py` | 13.2 | `verify` |
