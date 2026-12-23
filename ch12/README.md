@@ -2,7 +2,7 @@
 
 **Chapter 12.6 field experiment.** [From delegation to a working board](../DISPATCH.md)
 includes the failed routing proposal, the review decisions and three measured runs.
-Use the reader ZIP, main or tag `book-v2-ch14.5` for this addition.
+Use the reader ZIP, main or tag `book-v2-ch14.6` for this addition.
 The original `book-v2-ch14.4` exercises are unchanged.
 
 From start run `python lab.py check-start` and `python lab.py init-repo --completed`.
