@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 import time
-from baseline.final.edualc import gateway
+from gateway import cloud as gateway
 
 ROOT = Path(__file__).resolve().parent
 ROWS = {"Web": [["T5", "open", None], ["T8", "open", "T5"]],

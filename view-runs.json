@@ -1,0 +1,202 @@
+[
+  {
+    "mode": "serial",
+    "wall_ns": 4439123833,
+    "calls": [
+      {
+        "request": {
+          "model": "qwen3:4b",
+          "think": false,
+          "stream": false,
+          "format": "json",
+          "options": {
+            "temperature": 0,
+            "seed": 17,
+            "num_predict": 256
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Finish cli_view.py for TaskFlow. Here is the starter:\nfrom core import ready, waiting\n\nTITLE = \"Draft\"\n\n\ndef view(project):\n    return []\n\nSet TITLE to Ready. Replace the placeholder return value with the ready list for the requested project. Call the imported functions directly on project. Keep both imports unchanged. No extra statements, comments, hints or markdown. Return JSON with key source containing the complete Python module. Sample rows: {\"Web\": [[\"T5\", \"open\", 1, null], [\"T8\", \"open\", 2, \"T5\"], [\"T1\", \"done\", 1, null]], \"API\": [[\"T8\", \"open\", 1, null], [\"T9\", \"open\", 2, null]], \"Docs\": []}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3:4b",
+          "created_at": "2026-12-23T02:05:09.174767Z",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"source\": \"from core import ready, waiting\\n\\nTITLE = \\\"Ready\\\"\\n\\ndef view(project):\\n    return ready(project)\\n\"\n}"
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 2100921959,
+          "load_duration": 1579792,
+          "prompt_eval_count": 171,
+          "prompt_eval_cached_count": 170,
+          "prompt_eval_duration": 309687000,
+          "eval_count": 35,
+          "eval_duration": 1766117000
+        },
+        "usage": {
+          "user": "local",
+          "feature": "serial-cli",
+          "model": "qwen3:4b",
+          "at": "2026-12-23T02:05:07.070111+00:00",
+          "input": 171,
+          "output": 35,
+          "start_ns": 602213249278500,
+          "end_ns": 602215366905750,
+          "api_usd": 0
+        }
+      },
+      {
+        "request": {
+          "model": "qwen3:4b",
+          "think": false,
+          "stream": false,
+          "format": "json",
+          "options": {
+            "temperature": 0,
+            "seed": 17,
+            "num_predict": 256
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Finish board_view.py for TaskFlow. Here is the starter:\nfrom core import ready, waiting\n\nTITLE = \"Draft\"\n\n\ndef view(project):\n    return [], []\n\nSet TITLE to Board. Replace the placeholder return value with a tuple of two function calls: call ready with project, then call waiting with project. Empty lists are wrong for the requested project. Call the imported functions directly on project. Keep both imports unchanged. No extra statements, comments, hints or markdown. Return JSON with key source containing the complete Python module. Sample rows: {\"Web\": [[\"T5\", \"open\", 1, null], [\"T8\", \"open\", 2, \"T5\"], [\"T1\", \"done\", 1, null]], \"API\": [[\"T8\", \"open\", 1, null], [\"T9\", \"open\", 2, null]], \"Docs\": []}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3:4b",
+          "created_at": "2026-12-23T02:05:11.507074Z",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"source\": \"from core import ready, waiting\\n\\nTITLE = \\\"Board\\\"\\n\\ndef view(project):\\n    return ready(project), waiting(project)\"\n}"
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 2317795375,
+          "load_duration": 3249250,
+          "prompt_eval_count": 191,
+          "prompt_eval_cached_count": 4,
+          "prompt_eval_duration": 312015000,
+          "eval_count": 36,
+          "eval_duration": 1986167000
+        },
+        "usage": {
+          "user": "local",
+          "feature": "serial-board",
+          "model": "qwen3:4b",
+          "at": "2026-12-23T02:05:09.188669+00:00",
+          "input": 191,
+          "output": 36,
+          "start_ns": 602215367815791,
+          "end_ns": 602217687457791,
+          "api_usd": 0
+        }
+      }
+    ]
+  },
+  {
+    "mode": "parallel",
+    "wall_ns": 5376383500,
+    "calls": [
+      {
+        "request": {
+          "model": "qwen3:4b",
+          "think": false,
+          "stream": false,
+          "format": "json",
+          "options": {
+            "temperature": 0,
+            "seed": 17,
+            "num_predict": 256
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Finish cli_view.py for TaskFlow. Here is the starter:\nfrom core import ready, waiting\n\nTITLE = \"Draft\"\n\n\ndef view(project):\n    return []\n\nSet TITLE to Ready. Replace the placeholder return value with the ready list for the requested project. Call the imported functions directly on project. Keep both imports unchanged. No extra statements, comments, hints or markdown. Return JSON with key source containing the complete Python module. Sample rows: {\"Web\": [[\"T5\", \"open\", 1, null], [\"T8\", \"open\", 2, \"T5\"], [\"T1\", \"done\", 1, null]], \"API\": [[\"T8\", \"open\", 1, null], [\"T9\", \"open\", 2, null]], \"Docs\": []}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3:4b",
+          "created_at": "2026-12-23T02:05:16.860733Z",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"source\": \"from core import ready, waiting\\n\\nTITLE = \\\"Ready\\\"\\n\\ndef view(project):\\n    return ready(project)\\n\"\n}"
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 5349482958,
+          "load_duration": 18126666,
+          "prompt_eval_count": 171,
+          "prompt_eval_cached_count": 170,
+          "prompt_eval_duration": 53104000,
+          "eval_count": 35,
+          "eval_duration": 3295633000
+        },
+        "usage": {
+          "user": "local",
+          "feature": "parallel-cli",
+          "model": "qwen3:4b",
+          "at": "2026-12-23T02:05:11.509666+00:00",
+          "input": 171,
+          "output": 35,
+          "start_ns": 602217688799625,
+          "end_ns": 602223062736750,
+          "api_usd": 0
+        }
+      },
+      {
+        "request": {
+          "model": "qwen3:4b",
+          "think": false,
+          "stream": false,
+          "format": "json",
+          "options": {
+            "temperature": 0,
+            "seed": 17,
+            "num_predict": 256
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Finish board_view.py for TaskFlow. Here is the starter:\nfrom core import ready, waiting\n\nTITLE = \"Draft\"\n\n\ndef view(project):\n    return [], []\n\nSet TITLE to Board. Replace the placeholder return value with a tuple of two function calls: call ready with project, then call waiting with project. Empty lists are wrong for the requested project. Call the imported functions directly on project. Keep both imports unchanged. No extra statements, comments, hints or markdown. Return JSON with key source containing the complete Python module. Sample rows: {\"Web\": [[\"T5\", \"open\", 1, null], [\"T8\", \"open\", 2, \"T5\"], [\"T1\", \"done\", 1, null]], \"API\": [[\"T8\", \"open\", 1, null], [\"T9\", \"open\", 2, null]], \"Docs\": []}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3:4b",
+          "created_at": "2026-12-23T02:05:13.193072Z",
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"source\": \"from core import ready, waiting\\n\\nTITLE = \\\"Board\\\"\\n\\ndef view(project):\\n    return ready(project), waiting(project)\"\n}"
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 1681317084,
+          "load_duration": 18111959,
+          "prompt_eval_count": 191,
+          "prompt_eval_cached_count": 190,
+          "prompt_eval_duration": 107546000,
+          "eval_count": 36,
+          "eval_duration": 1506775000
+        },
+        "usage": {
+          "user": "local",
+          "feature": "parallel-board",
+          "model": "qwen3:4b",
+          "at": "2026-12-23T02:05:11.509875+00:00",
+          "input": 191,
+          "output": 36,
+          "start_ns": 602217689012916,
+          "end_ns": 602219372789916,
+          "api_usd": 0
+        }
+      }
+    ]
+  }
+]

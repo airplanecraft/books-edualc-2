@@ -10,7 +10,8 @@ import sys
 import tempfile
 
 from assembly import BASE, HOME, current, load, store
-from factory import init, view_source, git
+from factory import init, git
+from compare import rejected, replay
 from install import inspect, installed, sha
 
 
@@ -30,8 +31,14 @@ def accept(mode):
         main = init(Path(tmp), "pair", "integration")
         root = main.parent
         (root / "drafts").mkdir()
+        replay(BASE / "first-attempt.json", True)
+        proposals = replay()
         for role in ("cli", "board"):
-            (root / "drafts" / (role + "_view.py")).write_text(view_source(role, True))
+            if proposals["serial", role] != proposals["parallel", role]:
+                raise SystemExit("This exercise requires identical final edits")
+        (root / "drafts/cli_view.py").write_text(proposals["parallel", "cli"])
+        draft = root / "drafts/board_view.py"
+        draft.write_text(rejected())
 
         def step(*commands):
             print(call("/work", main, json.dumps(commands)))
@@ -41,7 +48,21 @@ def accept(mode):
             request = tasks[role]["request"]
             return step("/tasks select " + role, "/diff", "/approve " + request)
 
+        board = root / "board/board_view.py"
+        baseline = sha(board)
         tasks = step("/tasks add cli", "/tasks add board", "/tasks run parallel")
+        old = tasks["board"]["request"]
+        tasks = step("/tasks select board", "/diff", "/reject " + old)
+        if tasks["board"]["phase"] != "rejected" or sha(board) != baseline:
+            raise SystemExit("Refusal failed")
+        draft.write_text(proposals["parallel", "board"])
+        tasks = step("/tasks resubmit", "/diff")
+        fresh = tasks["board"]["request"]
+        tasks = step("/approve " + old)
+        if (fresh == old or tasks["board"]["request"] != fresh or
+                tasks["board"]["phase"] != "write" or sha(board) != baseline):
+            raise SystemExit("Stale request wrote the board")
+        print("Rejected", old, "unchanged; resubmitted", fresh, "old request blocked")
         before = approve("cli", tasks)
         if (before["cli"]["phase"], before["board"]["phase"]) != ("test", "write"):
             raise SystemExit("Unexpected stop point")
@@ -50,8 +71,20 @@ def accept(mode):
         tasks = step("/resume")
         if any(tasks[r]["request"] == before[r]["request"] for r in before):
             raise SystemExit("Stale approval retained")
-        for role in ("cli", "board", "board"):
-            tasks = approve(role, tasks)
+        tasks = approve("cli", tasks)
+        write_id = tasks["board"]["request"]
+        tasks = approve("board", tasks)
+        test_id = tasks["board"]["request"]
+        if (tasks["board"]["phase"] != "test" or
+                board.read_text() != proposals["parallel", "board"] or
+                len({old, fresh, write_id, test_id}) != 4):
+            raise SystemExit("Missing separate board test request")
+        tasks = approve("board", tasks)
+        review = dict(rejected=old, resubmitted=fresh, approved_write=write_id,
+                      approved_test=test_id, unchanged_on_refusal=True, stale_blocked=True,
+                      before=baseline, after=sha(board), recording=sha(BASE / "view-runs.json"),
+                      first_recording=sha(BASE / "first-attempt.json"))
+        print("Board review:", json.dumps(review))
         if marker != path.stat().st_mtime_ns or any(t["phase"] != "done" for t in tasks.values()):
             raise SystemExit("Unexpected write or failed test")
         decision = call("/reject", BASE / "tool-call.json")
@@ -73,7 +106,7 @@ def accept(mode):
         git(main, "commit", "-am", "Pass the requested project")
         print("Caught routing error and verified correction:", failures)
         report = dict(routing=failures, corrected=True, id=info["id"], mode=mode, sha256=sha(wheel), recovery=True,
-                      rule_lookup=True, historical_refusal=True, views="both passed")
+                      model_review=review, rule_lookup=True, historical_refusal=True, views="both passed")
         store(folder / "report.json", report)
         target = HOME / "accepted" / info["id"]
         target.mkdir(parents=True, exist_ok=False)

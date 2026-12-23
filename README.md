@@ -53,3 +53,27 @@ The two proposed edits are written as text only.
 Run the companion suite in a fresh checkout with pytest and the MCP dependency:
 `python -m pytest tests -q`. Tests check unfinished starter files as well as
 reference implementations. Your edited copy should use its chapter-local tests.
+
+## The recorded model experiment (12.5 and 13.3)
+
+Run from this repository root with Python 3.12. No server is needed for replay.
+
+    python compare.py first
+    python compare.py replay
+
+The two archives contain eight real Ollama calls to qwen3:4b (Q4_K_M, model
+digest 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7).
+The first board edit left both columns empty. The second prompt asks for two
+calls instead. Each round uses identical prompts across schedules. The
+clock includes local generation and file capture, not acceptance. Server
+queueing is possible. Local API fees were zero, excluding power and hardware.
+
+Optional: with that local model already running on 127.0.0.1:11434, use
+`python compare.py record-first` and `python compare.py record`. Each sends
+four synthetic requests via gateway.py. Fresh responses stay under .edualc/.
+Review them as data. Responses outside the narrow exercise syntax can fail
+the comparison. Record mode never replaces the two shipped files. The install
+check uses the shipped archives, rejects the first board draft, blocks its
+stale request, then approves a replacement and its test separately. These
+are scripted decisions, not new model calls or unattended execution of
+arbitrary edits. The DeepSeek exercise in model_lab.py is separate.

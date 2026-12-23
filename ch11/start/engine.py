@@ -5,9 +5,9 @@ Run: python lab.py demo
 import difflib, hashlib, json, os, subprocess, sys
 from pathlib import Path
 if __package__:
-    from . import workers
+    from . import budget, workers
 else:
-    import workers
+    import budget, workers
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -56,14 +56,19 @@ def run(main: Path, commands=None):
                 task.update(phase="cancelled", request=None)
             elif op == "/diff":
                 print("".join(difflib.unified_diff(path.read_text().splitlines(True),task["candidate"].splitlines(True))),task["phase"],task["request"])
-            elif op in ("/approve","/tasks") and (op=="/approve" or args[1:]==["revise"]):
+            elif op == "/reject":
+                if task.get("phase") != "write" or args[1:] != [task["request"]]:
+                    raise ValueError("No matching pending write")
+                task.update(phase="rejected", rejected=task["request"], request=None)
+                print(role, "rejected", task["rejected"])
+            elif op in ("/approve","/tasks") and (op=="/approve" or args[1:] in (["revise"], ["resubmit"])):
                 head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=path.parent,text=True).strip()
                 if (path.parent.is_symlink() or path.is_symlink() or path.parent.stat().st_ino!=task["inode"]
                     or digest(path)!=task["base"] or head!=task["head"]):
                     raise ValueError("Baseline changed")
                 if gate.exists() and op=="/approve" and (gate.read_text().strip()!=role or len(tasks)!=2):
                     raise ValueError("Wait for both roles; select "+gate.read_text().strip())
-                if op=="/tasks" and task["phase"]=="failed":
+                if op=="/tasks" and (args[1], task["phase"]) in (("revise","failed"), ("resubmit","rejected")):
                     task["candidate"]=(drafts/path.name).read_text()
                     queue(task,"write")
                 elif op=="/approve" and args[-1]==task.get("request") and task["phase"]=="write":
@@ -91,16 +96,7 @@ def run(main: Path, commands=None):
                     if t["phase"] in ("test","write"):
                         queue(t,t["phase"])
             elif op=="/usage":
-                if len(args)==3 and args[1]=="reserve" and role in tasks and state["credit"]:
-                    state.update(credit=0,holder=role)
-                    task["budget"]="reserved"
-                elif args[1:2]==["reserve"] and task and state.get("holder")!=role:
-                    task["budget"]="queued"
-                elif args[1:2]==["unknown"] and state.get("holder")==role:
-                    state["frozen"]=True
-                    task["budget"]="unknown"
-                print({r:t.get("budget") for r,t in tasks.items()})
-                print({k:v for k,v in state.items() if k in ("credit","holder","frozen")})
+                budget.show_usage(state, role, args)
             elif op=="/context":
                 print(role, path.name, "python check.py",role)
             elif op in ("/tasks","/agents"):

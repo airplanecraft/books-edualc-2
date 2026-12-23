@@ -52,7 +52,8 @@ def assemble(mode):
     build = Path(tempfile.mkdtemp(prefix=mode + "-", dir=HOME))
     package = build / "edualc"
     shutil.copytree(BASE / "kit/runtime", package, ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copyfile(BASE / "ch11/end/engine.py", package / "engine.py")
+    for name in ("engine.py", "budget.py"):
+        shutil.copyfile(BASE / "ch11/end" / name, package / name)
     manifest = {"mode": mode, "id": build.name, "parts": {}}
     for key, info in sorted(layout.items()):
         names = info["modules"]
