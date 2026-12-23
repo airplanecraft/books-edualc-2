@@ -1,7 +1,7 @@
 # Edualc — Memory, Tools, and Parallel Agents
 
 Companion repository: https://github.com/airplanecraft/books-edualc-2
-Code license: MIT. This working edition contains Chapter 1.
+Code license: MIT. Python 3.12. Chapters 1–14.
 
 Start in ch01/start with Python 3.12. Run `python lab.py check-start`, then
 `python lab.py demo 1.2`. The demo runs a predefined scenario. No model
@@ -18,3 +18,38 @@ You do not need to install that edition or run its live examples.
 The small model-and-tool loop was inspired by the design of mini-swe-agent.
 The TaskFlow scenarios, approval state machine, exercises and tests here
 are independent implementations. This teaching workspace is not a sandbox.
+
+
+## One repository, fourteen labs
+
+Keep this entire directory together. Each chNN/README.md describes its lab.
+Use start for your edits and end for comparison. In chapters 1–12, after
+implementing the specified functions, run the following from that start:
+
+    python lab.py test all
+    python lab.py save-part
+
+The latest numbered revision of each module goes into the chapter 13 build.
+The my-build directory is private to your checkout. Never import an unknown
+revision. Chapters 7, 8 and the build acceptance lab use mcp==2.3.0. Keep
+that development interpreter available. Git is required from chapter 9.
+The runtime wheel builds from the bundled backend, without a package index.
+
+The complete reference can be assembled in ch13/start with
+`python lab.py select-build --reference` using the MCP environment.
+It runs the reference qualification and prints a separate handoff directory.
+Follow chapters 13 and 14 to qualify your own modules and transfer the result.
+
+## Optional model exercise
+
+From the repository root, `python model_lab.py history` reads a historical
+DeepSeek call from the first volume. It does not send a request. The chapter 2
+historical reply is from a separate recording. Local scripts and model test
+doubles are distinct from these records. The optional live path requires
+a local .env based on .env.example and separate payment authorization.
+Inspect every request before consenting. Never run unreviewed generated code.
+The two proposed edits are written as text only.
+
+Run the companion suite in a fresh checkout with pytest and the MCP dependency:
+`python -m pytest tests -q`. Tests check unfinished starter files as well as
+reference implementations. Your edited copy should use its chapter-local tests.

@@ -35,7 +35,7 @@ def demo(section, root):
 
 
 def test(root):
-    assert m.size(["猫", "x"]) == 5
+    assert m.size(["\u732b", "x"]) == 5
     lines = m.compact(MESSAGES, 90)
     assert "Keep Web labels short" in lines and MESSAGES[-1]["text"] in lines
     assert "Completed [W7/A1]" in lines and m.size(lines) <= 90
